@@ -1,0 +1,277 @@
+
+/*GENERAL SETTINGS*/
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --color-white: #FFFFFF;
+    --color-teal: #25998E;
+    --color-forest: #263F3B;
+    --color-sage: #A8B5A0;
+    --color-charcoal: #202A29;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
+}
+
+body {
+    margin: 0;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--color-white);
+    text-align: center;
+}
+
+
+/*BACKGROUND AND OVERLAY*/
+
+.background-image {
+    background-image: url("../img/better%20photo.avif");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.image-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(
+        rgba(0, 0, 0, 0.1),
+        rgba(0, 0, 0, 0.3)
+    );
+    z-index: -1;
+    pointer-events: none;
+}
+
+
+/*TOP PAGE LAYOUT*/
+
+.page-section {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100vh;
+    padding: 20px;
+    scroll-snap-align: start;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 80px 1fr 1fr;
+    gap: 7px;
+    width: 100%;
+    height: 100%;
+}
+
+.headerContainer {
+    display: grid;
+    grid-template-columns: 1fr 1000px 1fr;
+    gap: 7px;
+    grid-column: 1 / -1;
+}
+
+.myExperience,
+.myInspiration {
+    grid-column: 1 / 2;
+}
+
+.data {
+    grid-row: 2 / 4;
+    grid-column: 2 / 3;
+}
+
+
+/*BOTTOM PAGE LAYOUT*/
+
+.myExperienceContainer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 80px;
+    gap: 20px;
+    height: 100%;
+}
+
+.backToTopContainer {
+    display: flex;
+    grid-column: 1 / -1;
+    justify-content: center;
+    align-items: center;
+}
+
+.backToTop {
+    width: 33.333%;
+}
+
+
+/*BOX STYLING*/
+
+.myInspiration,
+.data,
+.myExperienceDescription,
+.myExperienceImg {
+    border: 2px solid var(--color-white);
+    border-radius: 7px;
+    padding: 10px;
+}
+
+
+/*STYLES*/
+
+h1, h2, h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    color: var(--color-white);
+}
+
+h1 {
+    font-size: 42px;
+}
+
+h2 {
+    font-size: 28px;
+}
+
+h3 {
+    font-size: 21px;
+}
+
+.back, .myResume, .WebApp, .myExperience{
+    align-content: center;
+}
+
+.myInspiration, .data, .myExperienceDescription, .myExperienceImg {
+    background-color: rgba(32, 42, 41, 0.65);
+    border: 1px solid rgba(168, 181, 160, 0.5);
+    border-radius: 10px;
+    padding: 15px;
+}
+
+
+.myInspiration,
+.data {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.myExperienceDescription {
+    text-align: left;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.myExperienceDescription p {
+    margin-bottom: 20px;
+}
+
+.myExperienceDescription ol {
+    padding-left: 25px;
+}
+
+.myExperienceDescription ol > li {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.myExperienceDescription ul li {
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 400;
+    margin-bottom: 8px;
+}
+
+
+/*FUNCTIONS*/
+
+.button {
+    display: inline-block;
+    padding: 12px 18px;
+    border: 1px solid var(--color-sage);
+    border-radius: 6px;
+
+    background-color: rgba(38, 63, 59, 0.65);
+    color: var(--color-white);
+    text-decoration: none;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+
+    transition: all 0.25s ease;
+}
+
+.button:visited {
+    color: var(--color-white);
+}
+
+.button:hover {
+    background-color: var(--color-teal);
+    color: var(--color-white);
+    border-color: var(--color-teal);
+    transform: translateY(-3px);
+}
+
+
+/*YOUTUBE VIDEO*/
+
+.video-container {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+}
+
+.video-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+
+/*TABLEAU DASHBOARD*/
+
+.data {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.tableau-container {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.tableauPlaceholder {
+    width: 100%;
+}
+
+
+/*Kayak Image*/
+
+.myExperienceImg {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.myExperienceImg img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 7px;
+}
